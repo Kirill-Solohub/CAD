@@ -1,0 +1,235 @@
+D3D_SDK_VERSION = 32
+interface IDirect3D9,\
+          QueryInterface,\
+          AddRef,\
+          Release,\
+          RegisterSoftwareDevice,\
+          GetAdapterCount,\
+          GetAdapterIdentifier,\
+          GetAdapterModeCount,\
+          EnumAdapterModes,\
+          GetAdapterDisplayMode,\
+          CheckDeviceType,\
+          CheckDeviceFormat,\
+          CheckDeviceMultiSampleType,\
+          CheckDepthStencilMatch,\
+          CheckDeviceFormatConversion,\
+          GetDeviceCaps,\
+          GetAdapterMonitor,\
+          CreateDevice
+struct D3DPRESENT_PARAMETERS
+       BackBufferWidth                  dd      ?
+       BackBufferHeight                 dd      ?
+       BackBufferFormat                 dd      ?
+       BackBufferCount                  dd      ?
+       MultiSampleType                  dd      ?
+       MultiSampleQuality               dd      ?
+       SwapEffect                       dd      ?
+       hDeviceWindow                    dd      ?
+       Windowed                         dd      ?
+       EnableAutoDepthStencil           dd      ?
+       AutoDepthStencilFormat           dd      ?
+       Flags                            dd      ?
+       FullScreen_RefreshRateInHz       dd      ?
+       PresentationInterval             dd      ?
+ends
+D3DFMT_UNKNOWN = 0
+D3DMULTISAMPLE_NONE = 0
+D3DSWAPEFFECT_DISCARD = 1
+D3DSWAPEFFECT_FLIP    = 2
+D3DSWAPEFFECT_COPY    = 3
+D3DSWAPEFFECT_OVERLAY = 4
+D3DSWAPEFFECT_FLIPEX  = 5
+D3DCREATE_FPU_PRESERVE                 = $00000002
+D3DCREATE_MULTITHREADED                = $00000004
+D3DCREATE_PUREDEVICE                   = $00000010
+D3DCREATE_SOFTWARE_VERTEXPROCESSING    = $00000020
+D3DCREATE_HARDWARE_VERTEXPROCESSING    = $00000040
+D3DCREATE_MIXED_VERTEXPROCESSING       = $00000080
+D3DCREATE_DISABLE_DRIVER_MANAGEMENT    = $00000100
+D3DCREATE_ADAPTERGROUP_DEVICE          = $00000200
+D3DCREATE_DISABLE_DRIVER_MANAGEMENT_EX = $00000400
+D3DCREATE_NOWINDOWCHANGES              = $00000800
+
+match =D3D_DISABLE_9EX , D3D_DISABLE_9EX
+{
+D3DCREATE_DISABLE_PSGP_THREADING       = $00002000
+D3DCREATE_ENABLE_PRESENTSTATS          = $00004000
+D3DCREATE_DISABLE_PRINTSCREEN          = $00008000
+D3DCREATE_SCREENSAVER                  = $10000000
+}
+D3DDEVTYPE_HAL     = 1
+D3DDEVTYPE_REF     = 2
+D3DDEVTYPE_SW      = 3
+D3DDEVTYPE_NULLREF = 4
+
+D3DADAPTER_DEFAULT = 0
+
+D3DCLEAR_TARGET  = $00000001
+D3DCLEAR_ZBUFFER = $00000002
+D3DCLEAR_STENCIL = $00000004
+interface IDirect3DDevice9,\
+          QueryInterface,\
+          AddRef,\
+          Release,\
+          TestCooperativeLevel,\
+          GetAvailableTextureMem,\
+          EvictManagedResources,\
+          GetDirect3D,\
+          GetDeviceCaps,\
+          GetDisplayMode,\
+          GetCreationParameters,\
+          SetCursorProperties,\
+          SetCursorPosition,\
+          ShowCursor,\
+          CreateAdditionalSwapChain,\
+          GetSwapChain,\
+          GetNumberOfSwapChains,\
+          Reset,\
+          Present,\
+          GetBackBuffer,\
+          GetRasterStatus,\
+          SetDialogBoxMode,\
+          SetGammaRamp,\
+          GetGammaRamp,\
+          CreateTexture,\
+          CreateVolumeTexture,\
+          CreateCubeTexture,\
+          CreateVertexBuffer,\
+          CreateIndexBuffer,\
+          CreateRenderTarget,\
+          CreateDepthStencilSurface,\
+          UpdateSurface,\
+          UpdateTexture,\
+          GetRenderTargetData,\
+          GetFrontBufferData,\
+          StretchRect,\
+          ColorFill,\
+          CreateOffscreenPlainSurface,\
+          SetRenderTarget,\
+          GetRenderTarget,\
+          SetDepthStencilSurface,\
+          GetDepthStencilSurface,\
+          BeginScene,\
+          EndScene,\
+          Clear,\
+          SetTransform,\
+          GetTransform,\
+          MultiplyTransform,\
+          SetViewport,\
+          GetViewport,\
+          SetMaterial,\
+          GetMaterial,\
+          SetLight,\
+          GetLight,\
+          LightEnable,\
+          GetLightEnable,\
+          SetClipPlane,\
+          GetClipPlane,\
+          SetRenderState,\
+          GetRenderState,\
+          CreateStateBlock,\
+          BeginStateBlock,\
+          EndStateBlock,\
+          SetClipStatus,\
+          GetClipStatus,\
+          GetTexture,\
+          SetTexture,\
+          GetTextureStageState,\
+          SetTextureStageState,\
+          GetSamplerState,\
+          SetSamplerState,\
+          ValidateDevice,\
+          SetPaletteEntries,\
+          GetPaletteEntries,\
+          SetCurrentTexturePalette,\
+          GetCurrentTexturePalette,\
+          SetScissorRect,\
+          GetScissorRect,\
+          SetSoftwareVertexProcessing,\
+          GetSoftwareVertexProcessing,\
+          SetNPatchMode,\
+          GetNPatchMode,\
+          DrawPrimitive,\
+          DrawIndexedPrimitive,\
+          DrawPrimitiveUP,\
+          DrawIndexedPrimitiveUP,\
+          ProcessVertices,\
+          CreateVertexDeclaration,\
+          SetVertexDeclaration,\
+          GetVertexDeclaration,\
+          SetFVF,\
+          GetFVF,\
+          CreateVertexShader,\
+          SetVertexShader,\
+          GetVertexShader,\
+          SetVertexShaderConstantF,\
+          GetVertexShaderConstantF,\
+          SetVertexShaderConstantI,\
+          GetVertexShaderConstantI,\
+          SetVertexShaderConstantB,\
+          GetVertexShaderConstantB,\
+          SetStreamSource,\
+          GetStreamSource,\
+          SetStreamSourceFreq,\
+          GetStreamSourceFreq,\
+          SetIndices,\
+          GetIndices,\
+          CreatePixelShader,\
+          SetPixelShader,\
+          GetPixelShader,\
+          SetPixelShaderConstantF,\
+          GetPixelShaderConstantF,\
+          SetPixelShaderConstantI,\
+          GetPixelShaderConstantI,\
+          SetPixelShaderConstantB,\
+          GetPixelShaderConstantB,\
+          DrawRectPatch,\
+          DrawTriPatch,\
+          DeletePatch,\
+          CreateQuery
+D3DPT_POINTLIST                         = 1
+D3DPT_LINELIST                          = 2
+D3DPT_LINESTRIP                         = 3
+D3DPT_TRIANGLELIST                      = 4
+D3DPT_TRIANGLESTRIP                     = 5
+D3DPT_TRIANGLEFAN                       = 6
+
+D3DFVF_RESERVED0                        = $0001
+D3DFVF_POSITION_MASK                    = $400E
+D3DFVF_XYZ                              = $0002
+D3DFVF_XYZRHW                           = $0004
+D3DFVF_XYZB1                            = $0006
+D3DFVF_XYZB2                            = $0008
+D3DFVF_XYZB3                            = $000A
+D3DFVF_XYZB4                            = $000C
+D3DFVF_XYZB5                            = $000E
+D3DFVF_XYZW                             = $4002
+D3DFVF_NORMAL                           = $0010
+D3DFVF_PSIZE                            = $0020
+D3DFVF_DIFFUSE                          = $0040
+D3DFVF_SPECULAR                         = $0080
+D3DFVF_TEXCOUNT_MASK                    = $0F00
+D3DFVF_TEXCOUNT_SHIFT                   = 8
+D3DFVF_TEX0                             = $0000
+D3DFVF_TEX1                             = $0100
+D3DFVF_TEX2                             = $0200
+D3DFVF_TEX3                             = $0300
+D3DFVF_TEX4                             = $0400
+D3DFVF_TEX5                             = $0500
+D3DFVF_TEX6                             = $0600
+D3DFVF_TEX7                             = $0700
+D3DFVF_TEX8                             = $0800
+D3DFVF_LASTBETA_UBYTE4                  = $1000
+D3DFVF_LASTBETA_D3DCOLOR                = $8000
+D3DFVF_RESERVED2                        = $6000
+
+D3DRS_ZENABLE                   = 7
+D3DRS_FILLMODE                  = 8
+D3DRS_SHADEMODE                 = 9
+D3DRS_CULLMODE                  = 22
+D3DRS_POINTSIZE                 = 154
+
+D3DFILL_POINT                           = 1
+D3DFILL_WIREFRAME                       = 2
+D3DFILL_SOLID                           = 3
