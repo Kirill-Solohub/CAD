@@ -45,7 +45,7 @@ proc WinMain
      comcall eax, IDirect3D9, CreateDevice, D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, esi,\
                                             D3DCREATE_HARDWARE_VERTEXPROCESSING, d3dppDemo,\
                                             edx 
-     lea     edi, [Msg]
+
      comcall    [pD3DDevice], IDirect3DDevice9, SetFVF, D3DFVF_XYZRHW   ;;;;;;;;;;;;;;;;;;;;;;
      comcall    [pD3DDevice], IDirect3DDevice9, SetRenderState, D3DRS_FILLMODE, D3DFILL_POINT
      comcall    [pD3DDevice], IDirect3DDevice9, SetRenderState, D3DRS_POINTSIZE, 5.0
@@ -66,6 +66,7 @@ proc WinMain
      comcall    [pD3DDevice], IDirect3DDevice9, SetStreamSource, 0, [pVBuffer], 0, sizeof.TVertex
 
 .MsgLoop:
+     lea     edi, [Msg]
      invoke  PeekMessage, edi, ebx, ebx, ebx, PM_REMOVE
      test    eax, eax
      jnz     .ProcessMessage
