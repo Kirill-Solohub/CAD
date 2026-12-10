@@ -17,6 +17,23 @@ interface IDirect3D9,\
           GetDeviceCaps,\
           GetAdapterMonitor,\
           CreateDevice
+
+interface IDirect3DVertexBuffer9,\
+          QueryInterface,\
+          AddRef,\
+          Release,\
+          GetDevice,\
+          SetPrivateData,\
+          GetPrivateData,\
+          FreePrivateData,\
+          SetPriority,\
+          GetPriority,\
+          PreLoad,\
+          GetType,\
+          Lock,\
+          Unlock,\
+          GetDesc
+
 struct D3DPRESENT_PARAMETERS
        BackBufferWidth                  dd      ?
        BackBufferHeight                 dd      ?
@@ -233,3 +250,22 @@ D3DRS_POINTSIZE                 = 154
 D3DFILL_POINT                           = 1
 D3DFILL_WIREFRAME                       = 2
 D3DFILL_SOLID                           = 3
+
+D3DUSAGE_WRITEONLY                      = $00000008
+D3DUSAGE_SOFTWAREPROCESSING             = $00000010
+D3DUSAGE_DONOTCLIP                      = $00000020
+D3DUSAGE_POINTS                         = $00000040
+D3DUSAGE_RTPATCHES                      = $00000080
+D3DUSAGE_NPATCHES                       = $00000100
+
+D3DLOCK_READONLY                        = $00000010
+D3DLOCK_DISCARD                         = $00002000
+D3DLOCK_NOOVERWRITE                     = $00001000
+D3DLOCK_NOSYSLOCK                       = $00000800
+D3DLOCK_DONOTWAIT                       = $00004000
+D3DLOCK_NO_DIRTY_UPDATE                 = $00008000
+
+D3DPOOL_DEFAULT                         = 0
+D3DPOOL_MANAGED                         = 1
+D3DPOOL_SYSTEMMEM                       = 2
+D3DPOOL_SCRATCH                         = 3

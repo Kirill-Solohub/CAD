@@ -27,6 +27,7 @@ proc WinMain
         pD3D            dd      ?
         pD3DDevice      dd      ?
         pVBuffer        dd      ?
+        pBufData        dd      ?
      endl
      xor     ebx, ebx
      invoke  RegisterClassEx, DemoWindow.wcexClass
@@ -48,6 +49,22 @@ proc WinMain
      comcall    [pD3DDevice], IDirect3DDevice9, SetFVF, D3DFVF_XYZRHW   ;;;;;;;;;;;;;;;;;;;;;;
      comcall    [pD3DDevice], IDirect3DDevice9, SetRenderState, D3DRS_FILLMODE, D3DFILL_POINT
      comcall    [pD3DDevice], IDirect3DDevice9, SetRenderState, D3DRS_POINTSIZE, 5.0
+     lea        edx, [pVBuffer]
+     comcall    [pD3DDevice], IDirect3DDevice9, CreateVertexBuffer,\
+                                           sizeof.TVertex * VertexCount, D3DUSAGE_WRITEONLY,\
+                                           D3DFVF_XYZRHW, D3DPOOL_DEFAULT, edx, nil
+     lea        edx, [pBufData]
+     comcall    [pVBuffer], IDirect3DVertexBuffer9, Lock,\
+                                             0, sizeof.TVertex * VertexCount, edx, D3DLOCK_DISCARD
+     mov        ecx, sizeof.TVertex * VertexCount
+     mov        esi, Quad
+     mov        edi, [pBufData]
+     rep movsb
+
+     comcall    [pVBuffer], IDirect3DVertexBuffer9, Unlock
+
+     comcall    [pD3DDevice], IDirect3DDevice9, SetStreamSource, 0, [pVBuffer], 0, sizeof.TVertex
+
 .MsgLoop:
      invoke  PeekMessage, edi, ebx, ebx, ebx, PM_REMOVE
      test    eax, eax
@@ -56,8 +73,7 @@ proc WinMain
      mov eax, $00FAFF00
      comcall [pD3DDevice], IDirect3DDevice9, Clear, ebx, ebx, D3DCLEAR_TARGET, eax, ebx, ebx
      comcall [pD3DDevice], IDirect3DDevice9, BeginScene
-     comcall    [pD3DDevice], IDirect3DDevice9, DrawPrimitiveUP,\
-                                           D3DPT_TRIANGLELIST, 3, Quad, sizeof.TVertex
+     comcall    [pD3DDevice], IDirect3DDevice9, DrawPrimitive, D3DPT_TRIANGLELIST, 0, 2
      comcall [pD3DDevice], IDirect3DDevice9, EndScene
      comcall [pD3DDevice], IDirect3DDevice9, Present, ebx, ebx, ebx, ebx
 
@@ -69,6 +85,7 @@ proc WinMain
      invoke  DispatchMessage, edi
      jmp     .MsgLoop
 .EndMsgLoop:
+     comcall    [pVBuffer], IDirect3DVertexBuffer9, Release
      comcall [pD3DDevice], IDirect3DDevice9, Release
      comcall [pD3D], IDirect3D9, Release
      invoke  ExitProcess, ebx
